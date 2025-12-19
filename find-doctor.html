@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find Doctor | Hospital Website</title>
+
+  <!-- in <head> BEFORE tailwind config -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <header
+    class="sticky top-0 inset-x-0 z-[9999] w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+
+    <div class="container mx-auto px-4">
+      <div class="flex h-16 md:h-20 items-center justify-between">
+
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2">
+          <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center">
+            <span class="text-white font-bold text-xl">H</span>
+          </div>
+          <div class="hidden sm:block">
+            <div class="font-bold text-lg text-gray-900">Harmony General</div>
+            <div class="text-xs text-gray-600">Hospital</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6">
+          <a href="/" class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+          <a href="/about.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">About</a>
+          <a href="/services.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Services</a>
+          <a href="/find-doctor.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Find a
+            Doctor</a>
+          <a href="/appointments.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Appointments</a>
+          <a href="/patient-info.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Patient Info</a>
+          <a href="/contact.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop Actions -->
+        <div class="hidden lg:flex items-center gap-3">
+
+          <!-- Emergency (destructive) -->
+          <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap
+                 rounded-md text-sm font-medium transition-all
+                 h-9 px-4 py-2
+                 bg-red-600 text-white hover:bg-red-600/90
+                 outline-none
+                 focus-visible:ring-[3px] focus-visible:ring-red-600/20
+                 disabled:pointer-events-none disabled:opacity-50">
+            <i data-lucide="phone" class="size-4"></i>
+            Emergency
+          </button>
+
+          <!-- Patient Portal (outline) -->
+          <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap
+                 rounded-md text-sm font-medium transition-all
+                 h-9 px-4 py-2
+                 border border-gray-300 bg-white shadow-sm
+                 hover:bg-green-600 hover:text-white
+                 outline-none
+                 focus-visible:ring-[3px] focus-visible:ring-blue-600/20
+                 disabled:pointer-events-none disabled:opacity-50">
+            <i data-lucide="user" class="size-4"></i>
+            Patient Portal
+          </button>
+
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-button" class="lg:hidden p-2" aria-label="Toggle menu">
+  <i data-lucide="menu" class="h-6 w-6 text-gray-900"></i>
+</button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="lg:hidden hidden absolute top-full left-0 right-0 border-t bg-white z-50">
+      <nav class="container mx-auto px-4 py-4 flex flex-col gap-4">
+
+        <a href="/"
+                    class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Home</a>
+                <a href="/about.html"
+                    class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">About</a>
+                <a href="/services.html"
+                    class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Services</a>
+                <a href="/find-doctor.html"
+                    class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Find a
+                    Doctor</a>
+                <a href="/appointments.html"
+                    class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Appointments</a>
+                <a href="/patient-info.html"
+                    class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Patient
+                    Info</a>
+                <a href="/contact.html"
+                    class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Contact</a>
+          class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Contact</a>
+
+        <div class="flex flex-col gap-3 pt-4 border-t">
+
+          <!-- Emergency (mobile) -->
+          <button class="w-full inline-flex items-center justify-center gap-2 whitespace-nowrap
+                 rounded-md text-sm font-medium transition-all
+                 h-9 px-4 py-2
+                 bg-red-600 text-white hover:bg-red-600/90
+                 outline-none
+                 focus-visible:ring-[3px] focus-visible:ring-red-600/20">
+            <i data-lucide="phone" class="size-4"></i>
+            Emergency
+          </button>
+
+          <!-- Patient Portal (mobile) -->
+          <button class="w-full inline-flex items-center justify-center gap-2 whitespace-nowrap
+                 rounded-md text-sm font-medium transition-all
+                 h-9 px-4 py-2
+                 border border-gray-300 bg-white shadow-sm
+                 hover:bg-gray-100
+                 outline-none
+                 focus-visible:ring-[3px] focus-visible:ring-blue-600/20">
+            <i data-lucide="user" class="size-4"></i>
+            Patient Portal
+          </button>
+
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative flex flex-col min-h-screen">
+    
+    <!-- Hero Section -->
+    <section class="relative h-[350px] flex items-center justify-center text-white overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-600/90 to-blue-800/90 z-10"></div>
+      <img src="./assets/images/diverse-team-of-black-american-and-african-doctors.jpg" alt="Our Doctors"
+        class="absolute inset-0 w-full h-full object-cover">
+      <div class="container mx-auto px-4 z-20 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">Find a Doctor</h1>
+        <p class="text-lg md:text-xl max-w-3xl mx-auto text-balance">
+          Connect with our expert physicians across all specialties
+        </p>
+      </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="py-8 bg-white border-b sticky top-0 z-40">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="flex flex-col md:flex-row gap-4">
+            <!-- Search Input -->
+            <div class="flex-1 relative">
+              <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400"></i>
+              <input type="text" placeholder="Search by name, specialty, or condition..." value=""
+                class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 text-gray-900">
+            </div>
+            <!-- Specialty Dropdown -->
+            <select value=""
+              class="px-6 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 text-gray-900 bg-white">
+              <option>All Specialties</option>
+              <option>Cardiology</option>
+              <option>Pediatrics</option>
+              <option>Neurology</option>
+              <option>Orthopedics</option>
+              <option>Internal Medicine</option>
+              <option>Surgery</option>
+              <option>Oncology</option>
+            </select>
+            <!-- Search Button -->
+            <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap
+                    rounded-md text-sm font-medium
+                    h-11 px-8
+                    bg-blue-600 text-white
+                    shadow-sm
+                    transition-all
+                    hover:bg-blue-700
+                    outline-none
+                    focus-visible:ring-2 focus-visible:ring-blue-600/30
+                    focus-visible:ring-offset-2
+                    disabled:pointer-events-none disabled:opacity-50
+                    md:w-auto">
+              Search
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900">Showing 6 doctors</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Doctor Card 1 -->
+          <div
+            class="overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow rounded-lg bg-white transition-shadow">
+            <div class="flex flex-col sm:flex-row gap-6 p-6">
+              <!-- Doctor Image -->
+              <div class="flex-shrink-0">
+                <div class="h-32 w-32 rounded-xl overflow-hidden mx-auto sm:mx-0">
+                  <img src="./assets/images/professional-portrait-of-black-american-male-cardi.jpg"
+                    alt="Dr. Michael Chen" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <!-- Doctor Info -->
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold mb-1 text-gray-900">Dr. Michael Chen</h3>
+                <div class="text-blue-600 font-medium mb-2">Cardiology</div>
+                <!-- Rating -->
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="flex items-center">
+                    <i data-lucide="star" class="h-5 w-5 fill-yellow-400 text-yellow-400"></i>
+                    <span class="ml-1 font-bold text-gray-900">4.9</span>
+                  </div>
+                  <span class="text-gray-600">(187 reviews)</span>
+                </div>
+                <!-- Location -->
+                <div class="flex items-center gap-2 mb-3 text-gray-700">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-gray-400"></i>
+                  <span>Main Campus</span>
+                </div>
+                <!-- Bio -->
+                <p class="text-gray-700 mb-2 leading-relaxed text-sm">
+                  Board-certified cardiologist with expertise in interventional cardiology and heart failure management.
+                </p>
+                <p class="text-sm text-gray-600 mb-4">MD, Johns Hopkins University</p>
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         bg-blue-600 text-white
+         shadow-sm
+         transition-all
+         hover:bg-blue-700
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    <i data-lucide="calendar" class="h-4 w-4"></i>
+                    Book Appointment
+                  </button>
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         border border-gray-300 bg-transparent
+         shadow-sm
+         transition-all
+         hover:bg-gray-100 hover:text-gray-900
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    View Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Doctor Card 2 -->
+          <div
+            class="overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow rounded-lg bg-white transition-shadow">
+            <div class="flex flex-col sm:flex-row gap-6 p-6">
+              <!-- Doctor Image -->
+              <div class="flex-shrink-0">
+                <div class="h-32 w-32 rounded-xl overflow-hidden mx-auto sm:mx-0">
+                  <img src="./assets/images/professional-portrait-of-black-american-female-ped.jpg"
+                    alt="Dr. Sarah Williams" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <!-- Doctor Info -->
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold mb-1 text-gray-900">Dr. Sarah Williams</h3>
+                <div class="text-blue-600 font-medium mb-2">Pediatrics</div>
+                <!-- Rating -->
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="flex items-center">
+                    <i data-lucide="star" class="h-5 w-5 fill-yellow-400 text-yellow-400"></i>
+                    <span class="ml-1 font-bold text-gray-900">5.0</span>
+                  </div>
+                  <span class="text-gray-600">(243 reviews)</span>
+                </div>
+                <!-- Location -->
+                <div class="flex items-center gap-2 mb-3 text-gray-700">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-gray-400"></i>
+                  <span>Children's Center</span>
+                </div>
+                <!-- Bio -->
+                <p class="text-gray-700 mb-2 leading-relaxed text-sm">
+                  Compassionate pediatrician specializing in developmental pediatrics and adolescent medicine.
+                </p>
+                <p class="text-sm text-gray-600 mb-4">MD, Stanford University</p>
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         bg-blue-600 text-white
+         shadow-sm
+         transition-all
+         hover:bg-blue-700
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    <i data-lucide="calendar" class="h-4 w-4"></i>
+                    Book Appointment
+                  </button>
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         border border-gray-300 bg-transparent
+         shadow-sm
+         transition-all
+         hover:bg-gray-100 hover:text-gray-900
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    View Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Doctor Card 3 -->
+          <div
+            class="overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow rounded-lg bg-white transition-shadow">
+            <div class="flex flex-col sm:flex-row gap-6 p-6">
+              <!-- Doctor Image -->
+              <div class="flex-shrink-0">
+                <div class="h-32 w-32 rounded-xl overflow-hidden mx-auto sm:mx-0">
+                  <img src="./assets/images/professional-portrait-of-african-male-neurologist-.jpg"
+                    alt="Dr. James Rodriguez" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <!-- Doctor Info -->
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold mb-1 text-gray-900">Dr. James Rodriguez</h3>
+                <div class="text-blue-600 font-medium mb-2">Neurology</div>
+                <!-- Rating -->
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="flex items-center">
+                    <i data-lucide="star" class="h-5 w-5 fill-yellow-400 text-yellow-400"></i>
+                    <span class="ml-1 font-bold text-gray-900">4.8</span>
+                  </div>
+                  <span class="text-gray-600">(156 reviews)</span>
+                </div>
+                <!-- Location -->
+                <div class="flex items-center gap-2 mb-3 text-gray-700">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-gray-400"></i>
+                  <span>Neuroscience Center</span>
+                </div>
+                <!-- Bio -->
+                <p class="text-gray-700 mb-2 leading-relaxed text-sm">
+                  Expert in stroke care, epilepsy treatment, and movement disorders with over 15 years experience.
+                </p>
+                <p class="text-sm text-gray-600 mb-4">MD, Harvard Medical School</p>
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         bg-blue-600 text-white
+         shadow-sm
+         transition-all
+         hover:bg-blue-700
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    <i data-lucide="calendar" class="h-4 w-4"></i>
+                    Book Appointment
+                  </button>
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         border border-gray-300 bg-transparent
+         shadow-sm
+         transition-all
+         hover:bg-gray-100 hover:text-gray-900
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    View Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Doctor Card 4 -->
+          <div
+            class="overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow rounded-lg bg-white transition-shadow">
+            <div class="flex flex-col sm:flex-row gap-6 p-6">
+              <!-- Doctor Image -->
+              <div class="flex-shrink-0">
+                <div class="h-32 w-32 rounded-xl overflow-hidden mx-auto sm:mx-0">
+                  <img src="./assets/images/professional-portrait-of-black-american-female-ort.jpg"
+                    alt="Dr. Emily Thompson" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <!-- Doctor Info -->
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold mb-1 text-gray-900">Dr. Emily Thompson</h3>
+                <div class="text-blue-600 font-medium mb-2">Orthopedics</div>
+                <!-- Rating -->
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="flex items-center">
+                    <i data-lucide="star" class="h-5 w-5 fill-yellow-400 text-yellow-400"></i>
+                    <span class="ml-1 font-bold text-gray-900">4.9</span>
+                  </div>
+                  <span class="text-gray-600">(201 reviews)</span>
+                </div>
+                <!-- Location -->
+                <div class="flex items-center gap-2 mb-3 text-gray-700">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-gray-400"></i>
+                  <span>Sports Medicine Center</span>
+                </div>
+                <!-- Bio -->
+                <p class="text-gray-700 mb-2 leading-relaxed text-sm">
+                  Orthopedic surgeon specializing in sports injuries, joint replacement, and arthroscopic surgery.
+                </p>
+                <p class="text-sm text-gray-600 mb-4">MD, Mayo Clinic</p>
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         bg-blue-600 text-white
+         shadow-sm
+         transition-all
+         hover:bg-blue-700
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    <i data-lucide="calendar" class="h-4 w-4"></i>
+                    Book Appointment
+                  </button>
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         border border-gray-300 bg-transparent
+         shadow-sm
+         transition-all
+         hover:bg-gray-100 hover:text-gray-900
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    View Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Doctor Card 5 -->
+          <div
+            class="overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow rounded-lg bg-white transition-shadow">
+            <div class="flex flex-col sm:flex-row gap-6 p-6">
+              <!-- Doctor Image -->
+              <div class="flex-shrink-0">
+                <div class="h-32 w-32 rounded-xl overflow-hidden mx-auto sm:mx-0">
+                  <img src="./assets/images/professional-portrait-of-african-male-internal-med.jpg" alt="Dr. David Park"
+                    class="w-full h-full object-cover">
+                </div>
+              </div>
+              <!-- Doctor Info -->
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold mb-1 text-gray-900">Dr. David Park</h3>
+                <div class="text-blue-600 font-medium mb-2">Internal Medicine</div>
+                <!-- Rating -->
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="flex items-center">
+                    <i data-lucide="star" class="h-5 w-5 fill-yellow-400 text-yellow-400"></i>
+                    <span class="ml-1 font-bold text-gray-900">4.7</span>
+                  </div>
+                  <span class="text-gray-600">(178 reviews)</span>
+                </div>
+                <!-- Location -->
+                <div class="flex items-center gap-2 mb-3 text-gray-700">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-gray-400"></i>
+                  <span>Primary Care Center</span>
+                </div>
+                <!-- Bio -->
+                <p class="text-gray-700 mb-2 leading-relaxed text-sm">
+                  Internal medicine specialist focused on preventive care and chronic disease management.
+                </p>
+                <p class="text-sm text-gray-600 mb-4">MD, UCLA School of Medicine</p>
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         bg-blue-600 text-white
+         shadow-sm
+         transition-all
+         hover:bg-blue-700
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    <i data-lucide="calendar" class="h-4 w-4"></i>
+                    Book Appointment
+                  </button>
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         border border-gray-300 bg-transparent
+         shadow-sm
+         transition-all
+         hover:bg-gray-100 hover:text-gray-900
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    View Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Doctor Card 6 -->
+          <div
+            class="overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow rounded-lg bg-white transition-shadow">
+            <div class="flex flex-col sm:flex-row gap-6 p-6">
+              <!-- Doctor Image -->
+              <div class="flex-shrink-0">
+                <div class="h-32 w-32 rounded-xl overflow-hidden mx-auto sm:mx-0">
+                  <img src="./assets/images/professional-portrait-of-black-american-female-onc.jpg"
+                    alt="Dr. Lisa Anderson" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <!-- Doctor Info -->
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold mb-1 text-gray-900">Dr. Lisa Anderson</h3>
+                <div class="text-blue-600 font-medium mb-2">Oncology</div>
+                <!-- Rating -->
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="flex items-center">
+                    <i data-lucide="star" class="h-5 w-5 fill-yellow-400 text-yellow-400"></i>
+                    <span class="ml-1 font-bold text-gray-900">5.0</span>
+                  </div>
+                  <span class="text-gray-600">(165 reviews)</span>
+                </div>
+                <!-- Location -->
+                <div class="flex items-center gap-2 mb-3 text-gray-700">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-gray-400"></i>
+                  <span>Cancer Center</span>
+                </div>
+                <!-- Bio -->
+                <p class="text-gray-700 mb-2 leading-relaxed text-sm">
+                  Medical oncologist with expertise in breast cancer, lung cancer, and personalized cancer care.
+                </p>
+                <p class="text-sm text-gray-600 mb-4">MD, MD Anderson Cancer Center</p>
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         bg-blue-600 text-white
+         shadow-sm
+         transition-all
+         hover:bg-blue-700
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    <i data-lucide="calendar" class="h-4 w-4"></i>
+                    Book Appointment
+                  </button>
+                  <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-9 px-4 py-2
+         border border-gray-300 bg-transparent
+         shadow-sm
+         transition-all
+         hover:bg-gray-100 hover:text-gray-900
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+                    View Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4 text-gray-900">Need Help Finding a Doctor?</h2>
+        <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+          Our patient care coordinators are available to help you find the right physician for your needs.
+        </p>
+        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap
+         rounded-md text-sm font-medium
+         h-11 px-8 py-2
+         bg-blue-600 text-white
+         shadow-sm
+         transition-all
+         hover:bg-blue-700
+         outline-none
+         focus-visible:ring-2 focus-visible:ring-blue-600/30
+         focus-visible:ring-offset-2
+         disabled:pointer-events-none disabled:opacity-50">
+          Call (555) 123-4567
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+
+        <!-- About -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center">
+              <span class="text-white font-bold text-xl">H</span>
+            </div>
+            <div>
+              <div class="font-bold text-white">Harmony General</div>
+              <div class="text-xs">Hospital</div>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed mb-4">
+            Providing world-class healthcare with compassion and excellence for over 50 years.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="hover:text-blue-400 transition-colors" aria-label="Facebook">
+              <i data-lucide="facebook" class="h-5 w-5"></i>
+            </a>
+            <a href="#" class="hover:text-blue-400 transition-colors" aria-label="Twitter">
+              <i data-lucide="twitter" class="h-5 w-5"></i>
+            </a>
+            <a href="#" class="hover:text-blue-400 transition-colors" aria-label="Instagram">
+              <i data-lucide="instagram" class="h-5 w-5"></i>
+            </a>
+            <a href="#" class="hover:text-blue-400 transition-colors" aria-label="LinkedIn">
+              <i data-lucide="linkedin" class="h-5 w-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="text-white font-bold mb-4">Quick Links</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/about.html" class="hover:text-blue-400 transition-colors">About Us</a></li>
+            <li><a href="/services.html" class="hover:text-blue-400 transition-colors">Services</a></li>
+            <li><a href="/find-doctor.html" class="hover:text-blue-400 transition-colors">Find a Doctor</a></li>
+            <li><a href="/appointments.html" class="hover:text-blue-400 transition-colors">Book Appointment</a>
+            </li>
+            <li><a href="/blog.html" class="hover:text-blue-400 transition-colors">News & Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Patient Resources -->
+        <div>
+          <h3 class="text-white font-bold mb-4">Patient Resources</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">Visitor Guidelines</a>
+            </li>
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">Insurance Info</a>
+            </li>
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">Patient Portal</a>
+            </li>
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">Billing</a></li>
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h3 class="text-white font-bold mb-4">Contact Us</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="h-5 w-5 text-blue-400 flex-shrink-0 mt-0.5"></i>
+              <span>
+                123 Medical Center Drive<br>
+                Harmony City, HC 12345
+              </span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="phone" class="h-5 w-5 text-blue-400 flex-shrink-0"></i>
+              <span>(555) 123-4567</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="mail" class="h-5 w-5 text-blue-400 flex-shrink-0"></i>
+              <span>info@harmonygeneral.com</span>
+            </li>
+            <li class="mt-4 pt-4 border-t border-gray-700">
+              <div class="text-red-400 font-bold">Emergency: 911</div>
+              <div class="text-xs mt-1">Available 24/7</div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        <p>&copy; 2025 Harmony General Hospital. All rights reserved.</p>
+        <div class="mt-2 flex justify-center gap-4">
+          <a href="#" class="hover:text-blue-400 transition-colors">Privacy Policy</a>
+          <span>|</span>
+          <a href="#" class="hover:text-blue-400 transition-colors">Terms of Service</a>
+          <span>|</span>
+          <a href="#" class="hover:text-blue-400 transition-colors">Accessibility</a>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- load balancer (unpkg CDN for text-balancer) -->
+  <script src="https://unpkg.com/text-balancer@1.0.0/dist/text-balancer.umd.js"></script>
+  <script src="./tailwindConfig.js"></script>
+  <script src="./main.js"></script>
+</body>
+
+</html>

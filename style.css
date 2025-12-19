@@ -1,0 +1,39 @@
+html, body {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+header.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* mimic next project's container max widths if needed */
+/* simple text-balance fallback (Next used a balancing utility) */
+.text-balance {
+    display: block;
+    line-height: 1.02;
+    word-break: break-word;
+}
+
+/* make the header backdrop/blurring consistent */
+.backdrop-blur {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* ensure lucide inline svgs scale nicely */
+i[data-lucide],
+svg.lucide {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+

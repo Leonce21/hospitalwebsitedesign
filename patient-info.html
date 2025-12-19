@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patient Info | Hospital Website</title>
+  <!-- in <head> BEFORE tailwind config -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+  <header
+    class="sticky top-0 inset-x-0 z-[9999] w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+
+    <div class="container mx-auto px-4">
+      <div class="flex h-16 md:h-20 items-center justify-between">
+
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2">
+          <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center">
+            <span class="text-white font-bold text-xl">H</span>
+          </div>
+          <div class="hidden sm:block">
+            <div class="font-bold text-lg text-gray-900">Harmony General</div>
+            <div class="text-xs text-gray-600">Hospital</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6">
+          <a href="/" class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+          <a href="/about.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">About</a>
+          <a href="/services.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Services</a>
+          <a href="/find-doctor.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Find a
+            Doctor</a>
+          <a href="/appointments.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Appointments</a>
+          <a href="/patient-info.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Patient Info</a>
+          <a href="/contact.html"
+            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop Actions -->
+        <div class="hidden lg:flex items-center gap-3">
+
+          <!-- Emergency (destructive) -->
+          <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap
+                 rounded-md text-sm font-medium transition-all
+                 h-9 px-4 py-2
+                 bg-red-600 text-white hover:bg-red-600/90
+                 outline-none
+                 focus-visible:ring-[3px] focus-visible:ring-red-600/20
+                 disabled:pointer-events-none disabled:opacity-50">
+            <i data-lucide="phone" class="size-4"></i>
+            Emergency
+          </button>
+
+          <!-- Patient Portal (outline) -->
+          <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap
+                 rounded-md text-sm font-medium transition-all
+                 h-9 px-4 py-2
+                 border border-gray-300 bg-white shadow-sm
+                 hover:bg-green-600 hover:text-white
+                 outline-none
+                 focus-visible:ring-[3px] focus-visible:ring-blue-600/20
+                 disabled:pointer-events-none disabled:opacity-50">
+            <i data-lucide="user" class="size-4"></i>
+            Patient Portal
+          </button>
+
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-button" class="lg:hidden p-2" aria-label="Toggle menu">
+  <i data-lucide="menu" class="h-6 w-6 text-gray-900"></i>
+</button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="lg:hidden hidden absolute top-full left-0 right-0 border-t bg-white z-50">
+      <nav class="container mx-auto px-4 py-4 flex flex-col gap-4">
+
+        <a href="/" class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Home</a>
+        <a href="/about"
+          class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">About</a>
+        <a href="/services"
+          class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Services</a>
+        <a href="/find-doctor"
+          class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Find a
+          Doctor</a>
+        <a href="/appointments"
+          class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Appointments</a>
+        <a href="/patient-info"
+          class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Patient
+          Info</a>
+        <a href="/contact"
+          class="text-base font-medium text-gray-700 hover:text-blue-600 transition-colors py-2">Contact</a>
+
+        <div class="flex flex-col gap-3 pt-4 border-t">
+
+          <!-- Emergency (mobile) -->
+          <button class="w-full inline-flex items-center justify-center gap-2 whitespace-nowrap
+                 rounded-md text-sm font-medium transition-all
+                 h-9 px-4 py-2
+                 bg-red-600 text-white hover:bg-red-600/90
+                 outline-none
+                 focus-visible:ring-[3px] focus-visible:ring-red-600/20">
+            <i data-lucide="phone" class="size-4"></i>
+            Emergency
+          </button>
+
+          <!-- Patient Portal (mobile) -->
+          <button class="w-full inline-flex items-center justify-center gap-2 whitespace-nowrap
+                 rounded-md text-sm font-medium transition-all
+                 h-9 px-4 py-2
+                 border border-gray-300 bg-white shadow-sm
+                 hover:bg-gray-100
+                 outline-none
+                 focus-visible:ring-[3px] focus-visible:ring-blue-600/20">
+            <i data-lucide="user" class="size-4"></i>
+            Patient Portal
+          </button>
+
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative flex flex-col min-h-screen">
+    <!-- Hero Section -->
+    <section class="relative h-[300px] flex items-center justify-center text-white overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-600/90 to-blue-800/90 z-10"></div>
+      <img src="./assets/images/black-american-patient-receiving-information-from-nurse.jpg" alt="Patient Information"
+        class="absolute inset-0 w-full h-full object-cover">
+      <div class="container mx-auto px-4 z-20 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">Patient Information</h1>
+        <p class="text-lg md:text-xl max-w-3xl mx-auto text-balance">
+          Everything you need to know about your visit
+        </p>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="py-12 bg-white border-b">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+          <a href="#visitor" class="p-4 text-center hover:bg-gray-50 rounded-xl transition-colors">
+            <i data-lucide="users" class="h-8 w-8 text-blue-600 mx-auto mb-2"></i>
+            <div class="text-sm font-medium text-gray-900">Visitor Info</div>
+          </a>
+          <a href="#insurance" class="p-4 text-center hover:bg-gray-50 rounded-xl transition-colors">
+            <i data-lucide="shield" class="h-8 w-8 text-blue-600 mx-auto mb-2"></i>
+            <div class="text-sm font-medium text-gray-900">Insurance</div>
+          </a>
+          <a href="#billing" class="p-4 text-center hover:bg-gray-50 rounded-xl transition-colors">
+            <i data-lucide="credit-card" class="h-8 w-8 text-blue-600 mx-auto mb-2"></i>
+            <div class="text-sm font-medium text-gray-900">Billing</div>
+          </a>
+          <a href="#portal" class="p-4 text-center hover:bg-gray-50 rounded-xl transition-colors">
+            <i data-lucide="file-text" class="h-8 w-8 text-blue-600 mx-auto mb-2"></i>
+            <div class="text-sm font-medium text-gray-900">Patient Portal</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visitor Guidelines -->
+    <section id="visitor" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl font-bold mb-8 text-gray-900">Visitor Guidelines</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="p-6 border-none shadow-lg bg-white rounded-xl">
+              <i data-lucide="clock" class="h-10 w-10 text-blue-600 mb-4"></i>
+              <h3 class="text-xl font-bold mb-2 text-gray-900">Visiting Hours</h3>
+              <div class="space-y-2 text-gray-700">
+                <p><strong>General Units:</strong> 8:00 AM - 8:00 PM</p>
+                <p><strong>ICU:</strong> 24/7 (2 visitors at a time)</p>
+                <p><strong>Pediatrics:</strong> 24/7 for parents</p>
+              </div>
+            </div>
+
+            <div class="p-6 border-none shadow-lg bg-white rounded-xl">
+              <i data-lucide="map-pin" class="h-10 w-10 text-blue-600 mb-4"></i>
+              <h3 class="text-xl font-bold mb-2 text-gray-900">Parking Information</h3>
+              <div class="space-y-2 text-gray-700">
+                <p><strong>Main Garage:</strong> $5 per hour</p>
+                <p><strong>Valet Service:</strong> Available at main entrance</p>
+                <p><strong>Validation:</strong> Ask at information desk</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 border-none shadow-lg bg-white rounded-xl">
+            <h3 class="text-xl font-bold mb-4 text-gray-900">Visitor Policies</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <div class="h-6 w-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div class="h-2 w-2 rounded-full bg-green-600"></div>
+                </div>
+                <span class="text-gray-700">All visitors must check in at the main information desk</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="h-6 w-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div class="h-2 w-2 rounded-full bg-green-600"></div>
+                </div>
+                <span class="text-gray-700">Valid photo ID required for entry</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="h-6 w-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div class="h-2 w-2 rounded-full bg-green-600"></div>
+                </div>
+                <span class="text-gray-700">Children under 12 must be accompanied by an adult</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="h-6 w-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div class="h-2 w-2 rounded-full bg-green-600"></div>
+                </div>
+                <span class="text-gray-700">Please respect quiet hours (8 PM - 8 AM)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="h-6 w-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div class="h-2 w-2 rounded-full bg-green-600"></div>
+                </div>
+                <span class="text-gray-700">Flowers and gifts are welcome (check with nurse for restrictions)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insurance Section -->
+    <section id="insurance" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl font-bold mb-8 text-gray-900">Insurance Information</h2>
+
+          <div class="p-8 border-none shadow-lg bg-white rounded-xl mb-8">
+            <i data-lucide="shield" class="h-12 w-12 text-blue-600 mb-4"></i>
+            <h3 class="text-2xl font-bold mb-4 text-gray-900">Accepted Insurance Plans</h3>
+            <p class="text-gray-700 mb-6 leading-relaxed">
+              We accept most major insurance plans. Please bring your insurance card to all appointments.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 bg-blue-50 rounded-lg">
+                <div class="font-semibold text-gray-900 mb-2">Medicare & Medicaid</div>
+                <p class="text-sm text-gray-600">All plans accepted</p>
+              </div>
+              <div class="p-4 bg-blue-50 rounded-lg">
+                <div class="font-semibold text-gray-900 mb-2">Blue Cross Blue Shield</div>
+                <p class="text-sm text-gray-600">All products</p>
+              </div>
+              <div class="p-4 bg-blue-50 rounded-lg">
+                <div class="font-semibold text-gray-900 mb-2">United Healthcare</div>
+                <p class="text-sm text-gray-600">All products</p>
+              </div>
+              <div class="p-4 bg-blue-50 rounded-lg">
+                <div class="font-semibold text-gray-900 mb-2">Aetna</div>
+                <p class="text-sm text-gray-600">All products</p>
+              </div>
+              <div class="p-4 bg-blue-50 rounded-lg">
+                <div class="font-semibold text-gray-900 mb-2">Cigna</div>
+                <p class="text-sm text-gray-600">All products</p>
+              </div>
+              <div class="p-4 bg-blue-50 rounded-lg">
+                <div class="font-semibold text-gray-900 mb-2">And More</div>
+                <p class="text-sm text-gray-600">Call to verify</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-lg flex gap-3">
+            <i data-lucide="info" class="h-6 w-6 text-blue-600 flex-shrink-0"></i>
+            <div>
+              <h4 class="font-bold text-gray-900 mb-2">Not sure if we accept your insurance?</h4>
+              <p class="text-gray-700 mb-3">Call our billing department to verify coverage before your visit.</p>
+              <button
+                class="px-4 py-2 rounded-lg border  bg-background bg-white shadow-xs hover:bg-green-600 hover:text-white dark:bg-input/30 dark:border-input dark:hover:bg-input/50">
+                <i data-lucide="phone" class="mr-2 h-4 w-4"></i> Call Billing: (555) 123-4568
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Billing Section -->
+    <section id="billing" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl font-bold mb-8 text-gray-900">Billing & Payments</h2>
+
+          <div class="p-8 border-none shadow-lg bg-white rounded-xl mb-8">
+            <i data-lucide="credit-card" class="h-12 w-12 text-blue-600 mb-4"></i>
+            <h3 class="text-2xl font-bold mb-4 text-gray-900">Payment Options</h3>
+            <div class="space-y-4 text-gray-700">
+              <p class="leading-relaxed">We offer several convenient ways to pay your bill:</p>
+              <ul class="space-y-2">
+                <li class="flex items-center gap-2">
+                  <div class="h-2 w-2 rounded-full bg-blue-600"></div> Online through our Patient Portal
+                </li>
+                <li class="flex items-center gap-2">
+                  <div class="h-2 w-2 rounded-full bg-blue-600"></div> By phone: (555) 123-4568
+                </li>
+                <li class="flex items-center gap-2">
+                  <div class="h-2 w-2 rounded-full bg-blue-600"></div> By mail (address on your bill)
+                </li>
+                <li class="flex items-center gap-2">
+                  <div class="h-2 w-2 rounded-full bg-blue-600"></div> In person at our billing office
+                </li>
+              </ul>
+              <p class="leading-relaxed">We accept credit cards, debit cards, checks, and cash. Payment plans are
+                available for qualifying patients.</p>
+            </div>
+            <button class="mt-6 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 w-full">Access Patient
+              Portal</button>
+          </div>
+
+          <div class="p-8 border-none shadow-lg bg-white rounded-xl">
+            <h3 class="text-xl font-bold mb-4 text-gray-900">Financial Assistance</h3>
+            <p class="text-gray-700 leading-relaxed">
+              If you are experiencing financial hardship, you may qualify for financial assistance. Contact our
+              financial counseling team to discuss your options and apply for assistance programs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold mb-8 text-gray-900">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4" id="faq-accordion">
+
+        <!-- Item 1 -->
+        <div class="border rounded-lg px-6 py-4">
+          <button
+            class="accordion-trigger w-full flex items-center justify-between text-left font-semibold text-gray-900 hover:text-blue-600 transition-colors"
+            aria-expanded="false"
+          >
+            What should I bring to my appointment?
+            <span class="ml-4 transition-transform duration-200">
+              ▾
+            </span>
+          </button>
+
+          <div
+            class="accordion-content hidden mt-3 text-gray-700 leading-relaxed"
+          >
+            Please bring your insurance card, photo ID, list of current
+            medications, and any relevant medical records. Arrive 15 minutes
+            early to complete paperwork.
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="border rounded-lg px-6 py-4">
+          <button
+            class="accordion-trigger w-full flex items-center justify-between text-left font-semibold text-gray-900 hover:text-blue-600 transition-colors"
+            aria-expanded="false"
+          >
+            How do I access my medical records?
+            <span class="ml-4 transition-transform duration-200">
+              ▾
+            </span>
+          </button>
+
+          <div
+            class="accordion-content hidden mt-3 text-gray-700 leading-relaxed"
+          >
+            You can access your medical records through our Patient Portal.
+            Register online or call (555) 123-4567 for assistance. You may also
+            request paper copies from our medical records department.
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="border rounded-lg px-6 py-4">
+          <button
+            class="accordion-trigger w-full flex items-center justify-between text-left font-semibold text-gray-900 hover:text-blue-600 transition-colors"
+            aria-expanded="false"
+          >
+            What is your cancellation policy?
+            <span class="ml-4 transition-transform duration-200">
+              ▾
+            </span>
+          </button>
+
+          <div
+            class="accordion-content hidden mt-3 text-gray-700 leading-relaxed"
+          >
+            Please provide at least 24 hours notice if you need to cancel or
+            reschedule your appointment. This allows us to offer the time slot
+            to another patient who needs care.
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="border rounded-lg px-6 py-4">
+          <button
+            class="accordion-trigger w-full flex items-center justify-between text-left font-semibold text-gray-900 hover:text-blue-600 transition-colors"
+            aria-expanded="false"
+          >
+            Do you offer telemedicine appointments?
+            <span class="ml-4 transition-transform duration-200">
+              ▾
+            </span>
+          </button>
+
+          <div
+            class="accordion-content hidden mt-3 text-gray-700 leading-relaxed"
+          >
+            Yes, we offer virtual visits for many conditions. Ask your doctor if
+            a telemedicine appointment is appropriate for your needs.
+            Technical support is available if needed.
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="border rounded-lg px-6 py-4">
+          <button
+            class="accordion-trigger w-full flex items-center justify-between text-left font-semibold text-gray-900 hover:text-blue-600 transition-colors"
+            aria-expanded="false"
+          >
+            Where can I get my prescriptions filled?
+            <span class="ml-4 transition-transform duration-200">
+              ▾
+            </span>
+          </button>
+
+          <div
+            class="accordion-content hidden mt-3 text-gray-700 leading-relaxed"
+          >
+            We have a full-service pharmacy on-site for your convenience.
+            We also send prescriptions electronically to the pharmacy of
+            your choice.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Patient Portal CTA -->
+    <section id="portal" class="py-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+      <div class="container mx-auto px-4 text-center">
+        <i data-lucide="file-text" class="h-16 w-16 mx-auto mb-6"></i>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Access Your Patient Portal</h2>
+        <p class="text-lg mb-8 max-w-2xl mx-auto">
+          View test results, request prescription refills, message your doctor, and manage appointments online.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button class="bg-white text-blue-600 px-6 py-3 rounded-lg hover:bg-gray-100">Login to Portal</button>
+          <button
+            class="border-2 border-white text-white px-6 py-3 rounded-lg hover:bg-white/10 bg-transparent">Register
+            Now</button>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  
+
+  <footer class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+
+        <!-- About -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center">
+              <span class="text-white font-bold text-xl">H</span>
+            </div>
+            <div>
+              <div class="font-bold text-white">Harmony General</div>
+              <div class="text-xs">Hospital</div>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed mb-4">
+            Providing world-class healthcare with compassion and excellence for over 50 years.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="hover:text-blue-400 transition-colors" aria-label="Facebook">
+              <i data-lucide="facebook" class="h-5 w-5"></i>
+            </a>
+            <a href="#" class="hover:text-blue-400 transition-colors" aria-label="Twitter">
+              <i data-lucide="twitter" class="h-5 w-5"></i>
+            </a>
+            <a href="#" class="hover:text-blue-400 transition-colors" aria-label="Instagram">
+              <i data-lucide="instagram" class="h-5 w-5"></i>
+            </a>
+            <a href="#" class="hover:text-blue-400 transition-colors" aria-label="LinkedIn">
+              <i data-lucide="linkedin" class="h-5 w-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="text-white font-bold mb-4">Quick Links</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/about.html" class="hover:text-blue-400 transition-colors">About Us</a></li>
+            <li><a href="/services.html" class="hover:text-blue-400 transition-colors">Services</a></li>
+            <li><a href="/find-doctor.html" class="hover:text-blue-400 transition-colors">Find a Doctor</a></li>
+            <li><a href="/appointments.html" class="hover:text-blue-400 transition-colors">Book Appointment</a>
+            </li>
+            <li><a href="/blog.html" class="hover:text-blue-400 transition-colors">News & Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Patient Resources -->
+        <div>
+          <h3 class="text-white font-bold mb-4">Patient Resources</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">Visitor Guidelines</a>
+            </li>
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">Insurance Info</a>
+            </li>
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">Patient Portal</a>
+            </li>
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">Billing</a></li>
+            <li><a href="/patient-info.html" class="hover:text-blue-400 transition-colors">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h3 class="text-white font-bold mb-4">Contact Us</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="h-5 w-5 text-blue-400 flex-shrink-0 mt-0.5"></i>
+              <span>
+                123 Medical Center Drive<br>
+                Harmony City, HC 12345
+              </span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="phone" class="h-5 w-5 text-blue-400 flex-shrink-0"></i>
+              <span>(555) 123-4567</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="mail" class="h-5 w-5 text-blue-400 flex-shrink-0"></i>
+              <span>info@harmonygeneral.com</span>
+            </li>
+            <li class="mt-4 pt-4 border-t border-gray-700">
+              <div class="text-red-400 font-bold">Emergency: 911</div>
+              <div class="text-xs mt-1">Available 24/7</div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        <p>&copy; 2025 Harmony General Hospital. All rights reserved.</p>
+        <div class="mt-2 flex justify-center gap-4">
+          <a href="#" class="hover:text-blue-400 transition-colors">Privacy Policy</a>
+          <span>|</span>
+          <a href="#" class="hover:text-blue-400 transition-colors">Terms of Service</a>
+          <span>|</span>
+          <a href="#" class="hover:text-blue-400 transition-colors">Accessibility</a>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- load balancer (unpkg CDN for text-balancer) -->
+  <script src="https://unpkg.com/text-balancer@1.0.0/dist/text-balancer.umd.js"></script>
+  <script src="./tailwindConfig.js"></script>
+  <script src="./main.js"></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const triggers = document.querySelectorAll(".accordion-trigger");
+
+    triggers.forEach(trigger => {
+      trigger.addEventListener("click", () => {
+        const content = trigger.nextElementSibling;
+        const isOpen = trigger.getAttribute("aria-expanded") === "true";
+
+        // Close all items (type="single")
+        triggers.forEach(t => {
+          t.setAttribute("aria-expanded", "false");
+          t.nextElementSibling.classList.add("hidden");
+          t.querySelector("span").classList.remove("rotate-180");
+        });
+
+        // Toggle current
+        if (!isOpen) {
+          trigger.setAttribute("aria-expanded", "true");
+          content.classList.remove("hidden");
+          trigger.querySelector("span").classList.add("rotate-180");
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
